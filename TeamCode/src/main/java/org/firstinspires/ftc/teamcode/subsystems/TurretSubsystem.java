@@ -1,23 +1,14 @@
-package org.firstinspires.ftc.teamcode.subsystems.Shooter;
+package org.firstinspires.ftc.teamcode.subsystems;
 
-import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.seattlesolvers.solverslib.command.Subsystem;
 import com.seattlesolvers.solverslib.controller.PIDController;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
-import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
-import org.firstinspires.ftc.robotcore.external.navigation.Pose3D;
-import org.firstinspires.ftc.robotcore.external.navigation.Position;
 import org.firstinspires.ftc.teamcode.config.Constants.ShooterConstants.TurretConstants;
-import org.firstinspires.ftc.teamcode.subsystems.Drivetrain;
 import org.firstinspires.ftc.teamcode.subsystems.io.MotorIOGoBuilda;
-import org.firstinspires.ftc.teamcode.subsystems.vision.VisionSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.io.MotorIO;
 import org.firstinspires.ftc.teamcode.subsystems.io.MotorIOInputsAutoLogged;
-import org.firstinspires.ftc.teamcode.subsystems.io.MotorIOServo;
-import org.firstinspires.ftc.teamcode.subsystems.io.MotorIOServo.MotorIOServoConfig;
-import org.firstinspires.ftc.teamcode.util.PoseMath;
 
 import java.util.function.DoubleSupplier;
 
