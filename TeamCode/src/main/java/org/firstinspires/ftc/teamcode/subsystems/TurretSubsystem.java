@@ -5,7 +5,7 @@ import com.seattlesolvers.solverslib.command.Subsystem;
 import com.seattlesolvers.solverslib.controller.PIDController;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
-import org.firstinspires.ftc.teamcode.config.Constants.ShooterConstants.TurretConstants;
+import org.firstinspires.ftc.teamcode.config.Constants.TurretConstants;
 import org.firstinspires.ftc.teamcode.subsystems.io.MotorIOGoBuilda;
 import org.firstinspires.ftc.teamcode.subsystems.io.MotorIO;
 import org.firstinspires.ftc.teamcode.subsystems.io.MotorIOInputsAutoLogged;

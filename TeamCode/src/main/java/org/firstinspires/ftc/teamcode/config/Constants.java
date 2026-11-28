@@ -62,20 +62,20 @@ public class Constants {
     public static final String frontFlywheelKey = "";
     public static final String backFlywheelKey = "";
     public static final double targetRotationsPerMinute = 300;
+  }
 
-    public static class TurretConstants {
-      public static final PIDCoefficients azimuthPIDCoefficients = new PIDCoefficients(0, 0, 0);
-      public static final String leftServoKey = "";
-      public static final String rightServoKey = "";
-      public static final String azimuthMotorKey = "";
+  public static class TurretConstants {
+    public static final PIDCoefficients azimuthPIDCoefficients = new PIDCoefficients(0, 0, 0);
+    public static final String leftServoKey = "";
+    public static final String rightServoKey = "";
+    public static final String azimuthMotorKey = "";
 
-      public static final double motorToAzimuthGearRatio = 30.0 / 2.0;
+    public static final double motorToAzimuthGearRatio = 30.0 / 2.0;
 
-      public static final int kAzimuthTicksToDegrees = 4000;
+    public static final int kAzimuthTicksToDegrees = 4000;
 
-      public static boolean isValidAngle(double inputAngle) {
-        return AngleUnit.DEGREES.normalize(inputAngle) > 270;
-      }
+    public static boolean isValidAngle(double inputAngle) {
+      return AngleUnit.DEGREES.normalize(inputAngle) > 270;
     }
   }
 
