@@ -31,7 +31,7 @@ public class ShooterSubsystem implements Subsystem {
   }
 
   // Seconds
-  public double timeOfFlight(Position robotPosition, Position hubPosition) {
+  public double timeOfFlight(double distanceCM) {
     return 1.0;
   }
 

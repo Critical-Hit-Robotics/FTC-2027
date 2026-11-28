@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.subsystems.io;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
+import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 
 import Ori.Coval.Logging.AutoLog;
 
@@ -16,6 +17,10 @@ public interface MotorIO {
   }
 
   public void updateInputs(MotorIOInputsAutoLogged inputs);
+
+  public default double getAngle() {
+    throw new UnsupportedOperationException("getAngle is not implemented on this class.");
+  }
 
   public void setTargetAngle(double degrees);
 

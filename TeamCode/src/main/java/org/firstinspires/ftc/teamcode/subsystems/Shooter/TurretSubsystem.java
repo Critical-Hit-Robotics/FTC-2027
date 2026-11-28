@@ -29,7 +29,7 @@ public class TurretSubsystem implements Subsystem {
 
   private TurretState state;
 
-  private final MotorIOGoBuilda turretAzimuth;
+  private final MotorIO turretAzimuth;
   private final MotorIOInputsAutoLogged inputs = new MotorIOInputsAutoLogged();
   private double targetDegrees = 0;
 
@@ -60,6 +60,10 @@ public class TurretSubsystem implements Subsystem {
 
     this.targetDegrees = desiredAngle;
     controller.setSetPoint(desiredAngle);
+  }
+
+  public double getAngle() {
+    return turretAzimuth.getAngle();
   }
 
   @Override

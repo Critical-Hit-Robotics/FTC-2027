@@ -4,6 +4,7 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
+import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.teamcode.config.Constants.GoBuildaMotorConstants;
 
 import java.util.function.DoubleSupplier;
@@ -51,6 +52,11 @@ public class MotorIOGoBuilda implements MotorIO {
   @Override
   public void setPower(double power) {
     motor.setPower(power);
+  }
+
+  @Override
+  public double getAngle() {
+    return (motor.getCurrentPosition() / motorTicksToDegrees) * 360;
   }
 
   @Override

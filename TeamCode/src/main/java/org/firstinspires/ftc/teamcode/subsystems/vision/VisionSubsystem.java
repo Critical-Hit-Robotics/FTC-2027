@@ -4,11 +4,15 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.seattlesolvers.solverslib.command.Subsystem;
 
 import org.firstinspires.ftc.robotcore.external.hardware.camera.BuiltinCameraDirection;
+import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose3D;
 import org.firstinspires.ftc.robotcore.external.navigation.Position;
+import org.firstinspires.ftc.robotcore.external.navigation.Velocity;
+import org.firstinspires.ftc.robotcore.external.navigation.YawPitchRollAngles;
 import org.firstinspires.ftc.teamcode.subsystems.Drivetrain;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter.ShooterSubsystem;
+import org.firstinspires.ftc.teamcode.subsystems.Shooter.TurretSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.vision.interfaces.HardwareVision;
 import org.firstinspires.ftc.teamcode.subsystems.vision.interfaces.LimelightVision;
 import org.firstinspires.ftc.teamcode.subsystems.vision.interfaces.VisionInterface;
@@ -25,10 +29,16 @@ public class VisionSubsystem implements Subsystem {
   private final VisionInterface vision;
   private final Drivetrain drivetrain;
   private final ShooterSubsystem shooter;
+  private final TurretSubsystem turret;
 
-  public VisionSubsystem(HardwareMap hardwareMap, Drivetrain drivetrain, ShooterSubsystem shooter) {
+  public VisionSubsystem(
+      HardwareMap hardwareMap,
+      Drivetrain drivetrain,
+      ShooterSubsystem shooter,
+      TurretSubsystem turret) {
     this.drivetrain = drivetrain;
     this.shooter = shooter;
+    this.turret = turret;
 
     switch (VisionConstants.visionType) {
       case NATIVE:
@@ -49,12 +59,35 @@ public class VisionSubsystem implements Subsystem {
     vision.periodic();
 
     // Find the angle at which the turret should be aiming
-    Pose3D currentHub = getClosestHive().targetPose;
-    Pose3D currentPose = drivetrain.getRobotPose();
+    final Pose3D targetHub = getClosestHive().targetPose;
+    final Position hubPosition = targetHub.getPosition();
+    final Pose3D currentPose = drivetrain.getRobotPose();
+    final Velocity currentVelocity = drivetrain.getRobotVelocity();
 
-    Position projectedRobot =
-        PoseMath.advance2d(
-            currentPose.getPosition(), drivetrain.getRobotVelocity(), 100, DistanceUnit.CM);
+    double time =
+        shooter.timeOfFlight(
+            PoseMath.distance2d(currentPose.getPosition(), hubPosition, DistanceUnit.CM));
+
+    for (int i = 0; i < 5; i++) {
+      Position projectedRobot =
+          PoseMath.advance2d(currentPose.getPosition(), currentVelocity, time, DistanceUnit.CM);
+      double distance = PoseMath.distance2d(projectedRobot, hubPosition, DistanceUnit.CM);
+
+      time = shooter.timeOfFlight(distance);
+    }
+
+    Position finalProjectedPosition =
+        PoseMath.advance2d(currentPose.getPosition(), currentVelocity, time, DistanceUnit.CM);
+
+    double requiredAngle =
+        (targetHub.getOrientation().getPitch(AngleUnit.DEGREES)
+                - (Math.atan2(
+                        finalProjectedPosition.y - hubPosition.y,
+                        finalProjectedPosition.x - hubPosition.x)
+                    * (180 / Math.PI)))
+            % 360;
+
+    turret.setAngle(requiredAngle);
   }
 
   public ClusterTarget getClosestHive() {
