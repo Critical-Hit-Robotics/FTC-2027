@@ -79,15 +79,21 @@ public class VisionSubsystem implements Subsystem {
     Position finalProjectedPosition =
         PoseMath.advance2d(currentPose.getPosition(), currentVelocity, time, DistanceUnit.CM);
 
-    double requiredAngle =
-        (targetHub.getOrientation().getPitch(AngleUnit.DEGREES)
-                - (Math.atan2(
-                        finalProjectedPosition.y - hubPosition.y,
-                        finalProjectedPosition.x - hubPosition.x)
-                    * (180 / Math.PI)))
-            % 360;
+    double globalRequiredAngle =
+        PoseMath.wrapAngle(
+            Math.atan2(
+                finalProjectedPosition.y - hubPosition.y, finalProjectedPosition.x - hubPosition.x),
+            AngleUnit.RADIANS);
 
-    turret.setAngle(requiredAngle);
+    // We need to find out what angle our turret needs to face.
+    // global = base + local
+    // base = robot orientation
+    // local = global - base
+
+    double turretRequiredAngle =
+        globalRequiredAngle - currentPose.getOrientation().getPitch(AngleUnit.DEGREES);
+
+    turret.setAngle(turretRequiredAngle);
   }
 
   public ClusterTarget getClosestHive() {

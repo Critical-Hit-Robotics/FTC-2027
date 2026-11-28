@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.util;
 
+import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Position;
 import org.firstinspires.ftc.robotcore.external.navigation.Velocity;
@@ -11,6 +12,17 @@ public class PoseMath {
 
     return Math.sqrt(
         Math.pow((p1.x - p2.x), 2) + Math.pow((p1.y - p2.y), 2) + Math.pow((p1.z - p2.z), 2));
+  }
+
+  // Returns an angle from -180, 180
+  public static double wrapAngle(double amount, AngleUnit unit) {
+    double current = unit.toDegrees(amount);
+    // The angle is between -180 and 180 degrees.
+    // Now it's between 0 and 360.
+    current = (current + 180) % 360;
+
+    if (current < 0) current += 360;
+    return current;
   }
 
   // Flat (field-floor) distance, ignoring height:
