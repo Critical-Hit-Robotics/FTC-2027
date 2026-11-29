@@ -78,6 +78,11 @@ public class VisionSubsystem implements Subsystem {
     Position finalProjectedPosition =
         PoseMath.advance2d(currentPose.getPosition(), currentVelocity, time, DistanceUnit.CM);
 
+    double finalPositionDistance =
+        PoseMath.distance2d(finalProjectedPosition, hubPosition, DistanceUnit.CM);
+
+    double requiredAngle = shooter.getAngle(finalPositionDistance, DistanceUnit.CM);
+
     double globalRequiredAngle =
         PoseMath.wrapAngle(
             Math.atan2(
@@ -92,6 +97,7 @@ public class VisionSubsystem implements Subsystem {
     double turretRequiredAngle =
         globalRequiredAngle - currentPose.getOrientation().getPitch(AngleUnit.DEGREES);
 
+    shooter.setAngle(requiredAngle);
     turret.setAngle(turretRequiredAngle);
   }
 

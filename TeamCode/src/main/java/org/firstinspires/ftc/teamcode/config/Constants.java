@@ -61,6 +61,7 @@ public class Constants {
   public static class ShooterConstants {
     public static final String frontFlywheelKey = "";
     public static final String backFlywheelKey = "";
+    public static final String hoodServoKey = "";
     public static final double targetRotationsPerMinute = 300;
   }
 
