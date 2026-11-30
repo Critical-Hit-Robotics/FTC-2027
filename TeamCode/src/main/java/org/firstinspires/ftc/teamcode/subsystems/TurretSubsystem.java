@@ -53,10 +53,6 @@ public class TurretSubsystem implements Subsystem {
     controller.setSetPoint(desiredAngle);
   }
 
-  public double getAngle() {
-    return turretAzimuth.getAngle();
-  }
-
   @Override
   public void periodic() {
     turretAzimuth.updateInputs(inputs);
