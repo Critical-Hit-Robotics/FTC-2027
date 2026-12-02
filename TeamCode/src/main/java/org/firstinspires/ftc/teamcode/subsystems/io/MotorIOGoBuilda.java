@@ -7,6 +7,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.teamcode.config.Constants.GoBuildaMotorConstants;
 
+import java.util.function.Consumer;
 import java.util.function.DoubleSupplier;
 
 public class MotorIOGoBuilda implements MotorIO {
@@ -18,17 +19,38 @@ public class MotorIOGoBuilda implements MotorIO {
   private double targetRotationsPerMinute = 0;
 
   // initializes a motor with default motor ticks to degrees
+
   public MotorIOGoBuilda(HardwareMap hardwareMap, String identifier, DoubleSupplier voltage) {
-    this(hardwareMap, identifier, voltage, GoBuildaMotorConstants.motorTicksToDegrees);
+    this(
+        hardwareMap.get(DcMotorEx.class, identifier),
+        voltage,
+        GoBuildaMotorConstants.motorTicksToDegrees);
   }
 
   public MotorIOGoBuilda(
       HardwareMap hardwareMap,
       String identifier,
       DoubleSupplier voltage,
-      double motorTicksToDegrees) {
+      Consumer<DcMotorEx> settings) {
+
+    this(
+        hardwareMap.get(DcMotorEx.class, identifier),
+        voltage,
+        GoBuildaMotorConstants.motorTicksToDegrees);
+
+    if (settings != null) {
+      settings.accept(motor);
+    }
+  }
+
+  public MotorIOGoBuilda(DcMotorEx motor, DoubleSupplier voltage) {
+    this(motor, voltage, GoBuildaMotorConstants.motorTicksToDegrees);
+  }
+
+  // Todo: pass function that operates on the underlying motor
+  public MotorIOGoBuilda(DcMotorEx motor, DoubleSupplier voltage, double motorTicksToDegrees) {
     this.motorTicksToDegrees = motorTicksToDegrees;
-    motor = hardwareMap.get(DcMotorEx.class, identifier);
+    this.motor = motor;
     this.voltage = voltage;
   }
 

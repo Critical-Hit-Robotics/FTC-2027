@@ -2,10 +2,8 @@ package org.firstinspires.ftc.teamcode;
 
 import com.pedropathing.ivy.Scheduler;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+import com.seattlesolvers.solverslib.command.InstantCommand;
 import com.seattlesolvers.solverslib.gamepad.GamepadKeys;
-
-import org.firstinspires.ftc.teamcode.commands.StartIntake;
-import org.firstinspires.ftc.teamcode.commands.StopIntake;
 
 import Ori.Coval.Logging.Logger.KoalaLog;
 
@@ -34,11 +32,11 @@ public class MainOpMode extends OpMode {
     robot
         .driverController
         .getGamepadButton(GamepadKeys.Button.B)
-        .whenPressed(new StartIntake(robot.intake));
+        .whenPressed(new InstantCommand(() -> {}));
     robot
         .driverController
         .getGamepadButton(GamepadKeys.Button.A)
-        .whenPressed(new StopIntake(robot.intake));
+        .whenPressed(new InstantCommand(() -> {}));
 
     telemetry.addData("Status", "Run Time: " + robot.runtime.toString());
 

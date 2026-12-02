@@ -5,44 +5,47 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.seattlesolvers.solverslib.command.Subsystem;
 
 import org.firstinspires.ftc.teamcode.config.Constants.IntakeConstants;
+import org.firstinspires.ftc.teamcode.subsystems.io.MotorIO;
+import org.firstinspires.ftc.teamcode.subsystems.io.MotorIOGoBuilda;
+import org.firstinspires.ftc.teamcode.subsystems.io.MotorIOInputsAutoLogged;
 import org.firstinspires.ftc.teamcode.util.MotorMath;
 
 import java.util.function.DoubleSupplier;
 
 public class IntakeSubsystem implements Subsystem {
 
-  DcMotor rollerMotorLeft;
-  DcMotor rollerMotorRight;
+  private final MotorIO rollerMotorLeft;
+  private final MotorIO rollerMotorRight;
+  private final MotorIOInputsAutoLogged rollerMotorLeftInputs;
+  private final MotorIOInputsAutoLogged rollerMotorRightInputs;
   final DoubleSupplier voltageSupplier;
 
   public IntakeSubsystem(HardwareMap hardwareMap, DoubleSupplier voltageSupplier) {
     this.voltageSupplier = voltageSupplier;
 
-    rollerMotorLeft = hardwareMap.get(DcMotor.class, IntakeConstants.rollerMotorLeftKey);
-    rollerMotorRight = hardwareMap.get(DcMotor.class, IntakeConstants.rollerMotorRightKey);
+    rollerMotorLeft =
+        new MotorIOGoBuilda(hardwareMap, IntakeConstants.rollerMotorLeftKey, voltageSupplier);
+    rollerMotorRight =
+        new MotorIOGoBuilda(hardwareMap, IntakeConstants.rollerMotorRightKey, voltageSupplier);
 
-    rollerMotorLeft.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-    rollerMotorRight.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+    rollerMotorRightInputs = new MotorIOInputsAutoLogged();
+    rollerMotorLeftInputs = new MotorIOInputsAutoLogged();
 
-    rollerMotorLeft.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
-    rollerMotorRight.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
+    //    rollerMotorLeft.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+    //    rollerMotorRight.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+    //
+    //    rollerMotorLeft.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
+    //    rollerMotorRight.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
   }
 
-  void setPower(double power) {
-    rollerMotorRight.setPower(power);
-    rollerMotorLeft.setPower(power);
+  @Override
+  public void periodic() {
+    rollerMotorLeft.updateInputs(rollerMotorLeftInputs);
+    rollerMotorRight.updateInputs(rollerMotorRightInputs);
   }
 
-  void setVoltage(double targetVoltage) {
-    double power = MotorMath.voltsToPower(targetVoltage, voltageSupplier.getAsDouble());
-    setPower(power);
-  }
-
-  public void startIntake() {
-    setVoltage(6);
-  }
-
-  public void stopIntake() {
-    setVoltage(0);
+  public void setRPM(double rpm) {
+    rollerMotorLeft.setTargetVelocity(rpm);
+    rollerMotorRight.setTargetVelocity(rpm);
   }
 }

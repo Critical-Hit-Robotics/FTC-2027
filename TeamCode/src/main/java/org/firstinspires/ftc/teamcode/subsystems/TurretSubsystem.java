@@ -33,11 +33,7 @@ public class TurretSubsystem implements Subsystem {
   public TurretSubsystem(HardwareMap hardwareMap, DoubleSupplier voltageSupplier) {
 
     turretAzimuth =
-        new MotorIOGoBuilda(
-            hardwareMap,
-            TurretConstants.azimuthMotorKey,
-            voltageSupplier,
-            TurretConstants.kAzimuthTicksToDegrees);
+        new MotorIOGoBuilda(hardwareMap, TurretConstants.azimuthMotorKey, voltageSupplier);
     this.state = TurretState.TARGETING;
   }
 
