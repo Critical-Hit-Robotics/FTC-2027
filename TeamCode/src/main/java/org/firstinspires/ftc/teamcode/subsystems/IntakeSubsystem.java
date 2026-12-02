@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.seattlesolvers.solverslib.command.Subsystem;
 
@@ -20,22 +21,29 @@ public class IntakeSubsystem implements Subsystem {
   private final MotorIOInputsAutoLogged rollerMotorRightInputs;
   final DoubleSupplier voltageSupplier;
 
+  private static void applyIntakeRollerSettings(DcMotorEx motor) {
+    motor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+    motor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
+  }
+
   public IntakeSubsystem(HardwareMap hardwareMap, DoubleSupplier voltageSupplier) {
     this.voltageSupplier = voltageSupplier;
 
     rollerMotorLeft =
-        new MotorIOGoBuilda(hardwareMap, IntakeConstants.rollerMotorLeftKey, voltageSupplier);
+        new MotorIOGoBuilda(
+            hardwareMap,
+            IntakeConstants.rollerMotorLeftKey,
+            voltageSupplier,
+            IntakeSubsystem::applyIntakeRollerSettings);
     rollerMotorRight =
-        new MotorIOGoBuilda(hardwareMap, IntakeConstants.rollerMotorRightKey, voltageSupplier);
+        new MotorIOGoBuilda(
+            hardwareMap,
+            IntakeConstants.rollerMotorRightKey,
+            voltageSupplier,
+            IntakeSubsystem::applyIntakeRollerSettings);
 
     rollerMotorRightInputs = new MotorIOInputsAutoLogged();
     rollerMotorLeftInputs = new MotorIOInputsAutoLogged();
-
-    //    rollerMotorLeft.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-    //    rollerMotorRight.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-    //
-    //    rollerMotorLeft.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
-    //    rollerMotorRight.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
   }
 
   @Override
