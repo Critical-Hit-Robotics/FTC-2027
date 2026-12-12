@@ -66,6 +66,7 @@ public class HardwareVision implements VisionInterface {
   @Override
   public List<Integer> getAprilTagIds() {
     return detections.stream()
+        .filter(detection -> detection instanceof AprilTagSingleDetection)
         .map(detection -> ((AprilTagSingleDetection) detection).id)
         .collect(Collectors.toList());
   }
@@ -139,7 +140,6 @@ public class HardwareVision implements VisionInterface {
               newPose,
               clusterName,
               alliance,
-              null,
               ((AprilTagClusterDetection) detection).percentClusterFound);
     }
     return target;
