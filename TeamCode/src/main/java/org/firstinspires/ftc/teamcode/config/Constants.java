@@ -1,6 +1,8 @@
 package org.firstinspires.ftc.teamcode.config;
 
 import com.acmerobotics.dashboard.config.Config;
+import com.pedropathing.revhub.drivetrains.MecanumConfig;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.PIDCoefficients;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
@@ -33,6 +35,19 @@ public class Constants {
     public static final String backRightDriveKey = "";
 
     public static final String IMUKey = "";
+
+    public static MecanumConfig driveConfig =
+        new MecanumConfig(c -> {
+          c.frontLeftName.set(DriveConstants.frontLeftDriveKey);
+          c.backLeftName.set(DriveConstants.backLeftDriveKey);
+          c.frontRightName.set(DriveConstants.frontRightDriveKey);
+          c.backRightName.set(DriveConstants.backRightDriveKey);
+
+          c.frontLeftDirection.set(DcMotorSimple.Direction.REVERSE);
+          c.backLeftDirection.set(DcMotorSimple.Direction.REVERSE);
+          c.frontRightDirection.set(DcMotorSimple.Direction.FORWARD);
+          c.backRightDirection.set(DcMotorSimple.Direction.FORWARD);
+        });
   }
 
   public static class VisionConstants {
