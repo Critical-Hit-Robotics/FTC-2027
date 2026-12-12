@@ -8,6 +8,7 @@ import org.firstinspires.ftc.teamcode.config.Constants.ShooterConstants;
 import org.firstinspires.ftc.teamcode.subsystems.io.MotorIO;
 import org.firstinspires.ftc.teamcode.subsystems.io.MotorIOGoBuilda;
 import org.firstinspires.ftc.teamcode.subsystems.io.MotorIOInputsAutoLogged;
+import org.firstinspires.ftc.teamcode.subsystems.io.MotorIOServo;
 
 import java.util.function.DoubleSupplier;
 
@@ -27,7 +28,7 @@ public class ShooterSubsystem implements Subsystem {
         new MotorIOGoBuilda(hardwareMap, ShooterConstants.frontFlywheelKey, voltageSupplier);
     backFlyWheel =
         new MotorIOGoBuilda(hardwareMap, ShooterConstants.backFlywheelKey, voltageSupplier);
-    hoodServo = new MotorIOGoBuilda(hardwareMap, ShooterConstants.hoodServoKey, voltageSupplier);
+    hoodServo = new MotorIOServo(hardwareMap, new MotorIOServo.MotorIOServoConfig());
 
     frontFlyWheelInputs = new MotorIOInputsAutoLogged();
     backFlyWheelInputs = new MotorIOInputsAutoLogged();
