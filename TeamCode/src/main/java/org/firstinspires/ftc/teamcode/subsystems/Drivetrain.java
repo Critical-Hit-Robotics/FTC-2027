@@ -1,13 +1,12 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
-import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.gamepad1;
-
-import com.pedropathing.follower.Follower;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.IMU;
 import com.seattlesolvers.solverslib.command.Subsystem;
+import com.seattlesolvers.solverslib.gamepad.GamepadEx;
+import com.seattlesolvers.solverslib.gamepad.GamepadKeys;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose3D;
@@ -19,6 +18,7 @@ public class Drivetrain implements Subsystem {
   private final DcMotorEx frontRightDrive;
   private final DcMotorEx backLeftDrive;
   private final DcMotorEx backRightDrive;
+  private final GamepadEx controller;
 
   private final IMU imu;
 
@@ -31,12 +31,14 @@ public class Drivetrain implements Subsystem {
     throw new UnsupportedOperationException("getRobotVelocity is not implemented");
   }
 
-  public Drivetrain(HardwareMap hardwareMap) {
+  public Drivetrain(HardwareMap hardwareMap, GamepadEx controller) {
     frontLeftDrive = hardwareMap.get(DcMotorEx.class, Constants.DriveConstants.frontLeftDriveKey);
     frontRightDrive = hardwareMap.get(DcMotorEx.class, Constants.DriveConstants.frontRightDriveKey);
     backLeftDrive = hardwareMap.get(DcMotorEx.class, Constants.DriveConstants.backLeftDriveKey);
     backRightDrive = hardwareMap.get(DcMotorEx.class, Constants.DriveConstants.backRightDriveKey);
     imu = hardwareMap.get(IMU.class, Constants.DriveConstants.IMUKey);
+
+    this.controller = controller;
 
     frontLeftDrive.setDirection(DcMotor.Direction.REVERSE);
     backLeftDrive.setDirection(DcMotor.Direction.REVERSE);
@@ -47,19 +49,18 @@ public class Drivetrain implements Subsystem {
     frontRightDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
     backLeftDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
     backRightDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+
+    controller.getGamepadButton(GamepadKeys.Button.A).whenPressed(imu::resetYaw);
   }
 
   // Could be turned into a command
   @Override
   public void periodic() {
-    if (gamepad1.a) {
-      imu.resetYaw();
-    }
 
-    if (gamepad1.left_bumper) {
-      drive(-gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x);
+    if (controller.getGamepadButton(GamepadKeys.Button.LEFT_BUMPER).get()) {
+      drive(-controller.getLeftY(), controller.getLeftX(), controller.getRightX());
     } else {
-      driveFieldRelative(-gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x);
+      driveFieldRelative(-controller.getLeftY(), controller.getLeftX(), controller.getRightX());
     }
   }
 

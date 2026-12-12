@@ -24,13 +24,13 @@ public class Robot {
   public final GamepadEx driverController;
 
   public Robot(HardwareMap hardwareMap, Gamepad gamepad1) {
+    driverController = new GamepadEx(gamepad1);
+
     controlHub = new ControlHubSubsystem(hardwareMap);
-    drive = new Drivetrain(hardwareMap);
+    drive = new Drivetrain(hardwareMap, driverController);
     intake = new IntakeSubsystem(hardwareMap, controlHub.getVoltageSupplier());
     shooter = new ShooterSubsystem(hardwareMap, controlHub.getVoltageSupplier());
     turret = new TurretSubsystem(hardwareMap, controlHub.getVoltageSupplier());
     vision = new VisionSubsystem(hardwareMap, drive, shooter, turret);
-
-    driverController = new GamepadEx(gamepad1);
   }
 }
