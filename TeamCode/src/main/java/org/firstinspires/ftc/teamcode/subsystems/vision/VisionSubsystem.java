@@ -58,6 +58,12 @@ public class VisionSubsystem implements Subsystem {
     vision.periodic();
 
     // Find the angle at which the turret should be aiming
+    final ClusterTarget hive = getClosestHive();
+
+    if (hive == null) {
+      return;
+    }
+
     final Pose3D targetHub = getClosestHive().targetPose;
     final Position hubPosition = targetHub.getPosition();
     final Pose3D currentPose = drivetrain.getRobotPose();
