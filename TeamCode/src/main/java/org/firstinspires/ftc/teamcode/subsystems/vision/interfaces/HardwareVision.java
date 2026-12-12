@@ -1,5 +1,8 @@
 package org.firstinspires.ftc.teamcode.subsystems.vision.interfaces;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
@@ -74,50 +77,8 @@ public class HardwareVision implements VisionInterface {
     for (AprilTagDetection detection : detections) {
       long timestampNanoseconds = detection.frameAcquisitionNanoTime;
 
-      AprilTagPoseFtc targetPose = detection.ftcPose;
-      Pose3D newPose =
-          new Pose3D(
-              new Position(
-                  detection.distanceUnit,
-                  targetPose.x,
-                  targetPose.y,
-                  targetPose.z,
-                  detection.frameAcquisitionNanoTime),
-              new YawPitchRollAngles(
-                  AngleUnit.DEGREES,
-                  targetPose.yaw,
-                  targetPose.pitch,
-                  targetPose.roll,
-                  detection.frameAcquisitionNanoTime));
-
-      VisionTarget target = null;
-
-      if (detection instanceof AprilTagSingleDetection) {
-        AprilTagSingleDetection singleDetection = (AprilTagSingleDetection) detection;
-        target = new TagTarget(timestampNanoseconds, newPose, singleDetection.id);
-      }
-
-      if (detection instanceof AprilTagClusterDetection) {
-        AprilTagClusterDetection clusterDetection = (AprilTagClusterDetection) detection;
-
-        String clusterName = clusterDetection.metadata.name;
-        CurrentAlliance alliance;
-
-        if (clusterName.toLowerCase().contains("red")) {
-          alliance = CurrentAlliance.RED;
-        } else {
-          alliance = CurrentAlliance.BLUE;
-        }
-
-        target =
-            new ClusterTarget(
-                timestampNanoseconds,
-                newPose,
-                clusterName,
-                alliance,
-                null,
-                ((AprilTagClusterDetection) detection).percentClusterFound);
-      }
+      Pose3D newPose = getPose3D(detection);
+      VisionTarget target = getVisionTarget(detection, timestampNanoseconds, newPose);
 
       if (target == null) {
         // log that we couldn't find a proper tag for this!
@@ -128,5 +89,59 @@ public class HardwareVision implements VisionInterface {
     }
 
     return targets;
+  }
+
+  @NonNull
+  private static Pose3D getPose3D(AprilTagDetection detection) {
+    AprilTagPoseFtc targetPose = detection.ftcPose;
+    Pose3D newPose =
+        new Pose3D(
+            new Position(
+                detection.distanceUnit,
+                targetPose.x,
+                targetPose.y,
+                targetPose.z,
+                detection.frameAcquisitionNanoTime),
+            new YawPitchRollAngles(
+                AngleUnit.DEGREES,
+                targetPose.yaw,
+                targetPose.pitch,
+                targetPose.roll,
+                detection.frameAcquisitionNanoTime));
+    return newPose;
+  }
+
+  @Nullable
+  private static VisionTarget getVisionTarget(
+      AprilTagDetection detection, long timestampNanoseconds, Pose3D newPose) {
+    VisionTarget target = null;
+
+    if (detection instanceof AprilTagSingleDetection) {
+      AprilTagSingleDetection singleDetection = (AprilTagSingleDetection) detection;
+      target = new TagTarget(timestampNanoseconds, newPose, singleDetection.id);
+    }
+
+    if (detection instanceof AprilTagClusterDetection) {
+      AprilTagClusterDetection clusterDetection = (AprilTagClusterDetection) detection;
+
+      String clusterName = clusterDetection.metadata.name;
+      CurrentAlliance alliance;
+
+      if (clusterName.toLowerCase().contains("red")) {
+        alliance = CurrentAlliance.RED;
+      } else {
+        alliance = CurrentAlliance.BLUE;
+      }
+
+      target =
+          new ClusterTarget(
+              timestampNanoseconds,
+              newPose,
+              clusterName,
+              alliance,
+              null,
+              ((AprilTagClusterDetection) detection).percentClusterFound);
+    }
+    return target;
   }
 }
