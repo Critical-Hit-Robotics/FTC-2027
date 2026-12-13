@@ -22,7 +22,6 @@ public class TurretSubsystem implements Subsystem {
 
   private final MotorIO turretAzimuth;
   private final MotorIOInputsAutoLogged inputs = new MotorIOInputsAutoLogged();
-  private double targetDegrees = 0;
 
   PIDController controller =
       new PIDController(
@@ -43,9 +42,8 @@ public class TurretSubsystem implements Subsystem {
     }
 
     double desiredAngle =
-        AngleUnit.normalizeDegrees(targetDegrees) * TurretConstants.motorToAzimuthGearRatio;
+        AngleUnit.normalizeDegrees(degrees) * TurretConstants.motorToAzimuthGearRatio;
 
-    this.targetDegrees = desiredAngle;
     controller.setSetPoint(desiredAngle);
   }
 
