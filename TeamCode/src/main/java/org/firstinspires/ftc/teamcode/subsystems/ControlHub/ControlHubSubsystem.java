@@ -8,25 +8,24 @@ import org.firstinspires.ftc.teamcode.subsystems.ControlHub.ControlHubIOInputsAu
 import java.util.function.DoubleSupplier;
 
 public class ControlHubSubsystem implements Subsystem {
-    private ControlHubIO io;
-    private ControlHubIOInputsAutoLogged inputs;
+  private final ControlHubIO io;
+  private final ControlHubIOInputsAutoLogged inputs;
 
+  @Override
+  public void periodic() {
+    io.updateInputs(inputs);
+  }
 
-    @Override
-    public void periodic() {
-        io.updateInputs(inputs);
-    }
+  public ControlHubSubsystem(HardwareMap hardwareMap) {
+    io = new ControlHubIOReal(hardwareMap);
+    inputs = new ControlHubIOInputsAutoLogged();
+  }
 
-    public ControlHubSubsystem(HardwareMap hardwareMap) {
-        io = new ControlHubIOReal(hardwareMap);
-        inputs = new ControlHubIOInputsAutoLogged();
-    }
+  public DoubleSupplier getVoltageSupplier() {
+    return this::getVoltage;
+  }
 
-    public DoubleSupplier getVoltageSupplier() {
-        return this::getVoltage;
-    }
-
-    public double getVoltage() {
-        return inputs.voltage;
-    }
+  public double getVoltage() {
+    return inputs.voltage;
+  }
 }

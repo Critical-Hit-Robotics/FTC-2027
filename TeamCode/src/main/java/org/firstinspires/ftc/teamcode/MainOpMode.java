@@ -2,11 +2,13 @@ package org.firstinspires.ftc.teamcode;
 
 import com.pedropathing.ivy.Scheduler;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.seattlesolvers.solverslib.command.InstantCommand;
 import com.seattlesolvers.solverslib.gamepad.GamepadKeys;
 
 import Ori.Coval.Logging.Logger.KoalaLog;
 
+@TeleOp
 public class MainOpMode extends OpMode {
 
   protected Robot robot;
