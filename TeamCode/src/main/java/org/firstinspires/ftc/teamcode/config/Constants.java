@@ -91,8 +91,9 @@ public class Constants {
 
     public static final int kAzimuthTicksToDegrees = 4000;
 
+    // assumes and angle from 0..360
     public static boolean isValidAngle(double inputAngle) {
-      return AngleUnit.DEGREES.normalize(inputAngle) > 90; // 270 global
+      return AngleUnit.DEGREES.normalize(inputAngle - 180) < 90; // 270 global
     }
   }
 

@@ -58,9 +58,9 @@ public class Drivetrain implements Subsystem {
   public void periodic() {
 
     if (controller.getGamepadButton(GamepadKeys.Button.LEFT_BUMPER).get()) {
-      drive(-controller.getLeftY(), controller.getLeftX(), controller.getRightX());
+      drive(controller.getLeftY(), controller.getLeftX(), controller.getRightX());
     } else {
-      driveFieldRelative(-controller.getLeftY(), controller.getLeftX(), controller.getRightX());
+      driveFieldRelative(controller.getLeftY(), controller.getLeftX(), controller.getRightX());
     }
   }
 

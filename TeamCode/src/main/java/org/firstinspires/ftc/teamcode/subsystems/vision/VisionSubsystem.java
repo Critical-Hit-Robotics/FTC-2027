@@ -101,7 +101,7 @@ public class VisionSubsystem implements Subsystem {
     // local = global - base
 
     double turretRequiredAngle =
-        globalRequiredAngle - currentPose.getOrientation().getPitch(AngleUnit.DEGREES);
+        globalRequiredAngle - currentPose.getOrientation().getYaw(AngleUnit.DEGREES);
 
     shooter.setAngle(requiredAngle);
     turret.setAngle(turretRequiredAngle);
