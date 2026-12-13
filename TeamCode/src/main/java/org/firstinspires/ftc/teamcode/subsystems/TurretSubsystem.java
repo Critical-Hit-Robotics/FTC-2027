@@ -53,6 +53,7 @@ public class TurretSubsystem implements Subsystem {
 
     switch (state) {
       case IDLE:
+        turretAzimuth.setPower(0);
         break;
       case TARGETING:
         targetAngle();
@@ -61,7 +62,7 @@ public class TurretSubsystem implements Subsystem {
   }
 
   private void targetAngle() {
-    double currentAngle = inputs.position / (double) TurretConstants.kAzimuthTicksToDegrees;
+    double currentAngle = (inputs.position / (double) TurretConstants.kAzimuthTicksToDegrees) * 360;
     double error = controller.calculate(currentAngle);
 
     // May have to account for battery sag
