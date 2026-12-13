@@ -28,7 +28,9 @@ public class ShooterSubsystem implements Subsystem {
         new MotorIOGoBuilda(hardwareMap, ShooterConstants.frontFlywheelKey, voltageSupplier);
     backFlyWheel =
         new MotorIOGoBuilda(hardwareMap, ShooterConstants.backFlywheelKey, voltageSupplier);
-    hoodServo = new MotorIOServo(hardwareMap, new MotorIOServo.MotorIOServoConfig());
+    hoodServo =
+        new MotorIOServo(
+            hardwareMap, ShooterConstants.hoodServoKey, ShooterConstants.maxHoodRotation);
 
     frontFlyWheelInputs = new MotorIOInputsAutoLogged();
     backFlyWheelInputs = new MotorIOInputsAutoLogged();

@@ -78,6 +78,7 @@ public class Constants {
     public static final String backFlywheelKey = "";
     public static final String hoodServoKey = "";
     public static final double targetRotationsPerMinute = 300;
+    public static final double maxHoodRotation = 300;
   }
 
   public static class TurretConstants {
