@@ -49,8 +49,6 @@ public class Drivetrain implements Subsystem {
     frontRightDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
     backLeftDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
     backRightDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-
-    controller.getGamepadButton(GamepadKeys.Button.A).whenPressed(imu::resetYaw);
   }
 
   // Could be turned into a command
@@ -107,5 +105,9 @@ public class Drivetrain implements Subsystem {
     frontRightDrive.setPower(maxSpeed * (frontRightPower / maxPower));
     backLeftDrive.setPower(maxSpeed * (backLeftPower / maxPower));
     backRightDrive.setPower(maxSpeed * (backRightPower / maxPower));
+  }
+
+  public void resetIMUYaw() {
+    imu.resetYaw();
   }
 }

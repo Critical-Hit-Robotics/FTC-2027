@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.subsystems;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.seattlesolvers.solverslib.command.Command;
 import com.seattlesolvers.solverslib.command.Subsystem;
 
 import org.firstinspires.ftc.teamcode.config.Constants.IntakeConstants;
@@ -52,8 +53,18 @@ public class IntakeSubsystem implements Subsystem {
     rollerMotorRight.updateInputs(rollerMotorRightInputs);
   }
 
-  public void setRPM(double rpm) {
+  private void setRPM(double rpm) {
     rollerMotorLeft.setTargetVelocity(rpm);
     rollerMotorRight.setTargetVelocity(rpm);
+  }
+
+  public Command runIntake() {
+    return runEnd(
+        () -> {
+          setRPM(IntakeConstants.kRollerTargetVelocity);
+        },
+        () -> {
+          setRPM(0);
+        });
   }
 }

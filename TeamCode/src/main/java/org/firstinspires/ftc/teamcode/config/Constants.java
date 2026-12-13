@@ -71,6 +71,9 @@ public class Constants {
     public static final double OUTTAKE_GEAR_RATIO = 3;
 
     public static final double ROLLER_TARGET_VOLTAGE = 6;
+
+    public static final int kRollerTargetVelocity = 3000;
+    public static final int kRollerVelocityTolerance = 50;
   }
 
   public static class ShooterConstants {

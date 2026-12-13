@@ -33,12 +33,12 @@ public class MainOpMode extends OpMode {
   public void loop() {
     robot
         .driverController
-        .getGamepadButton(GamepadKeys.Button.B)
-        .whenPressed(new InstantCommand(() -> {}));
+        .getGamepadButton(GamepadKeys.Button.RIGHT_BUMPER)
+        .whenPressed(robot.intake.runIntake());
     robot
         .driverController
         .getGamepadButton(GamepadKeys.Button.A)
-        .whenPressed(new InstantCommand(() -> {}));
+        .whenPressed(new InstantCommand(robot.drive::resetIMUYaw));
 
     telemetry.addData("Status", "Run Time: " + robot.runtime.toString());
 
